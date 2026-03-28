@@ -1,0 +1,11 @@
+---
+- name: Manage system limits
+  community.general.pam_limits:
+    domain: "{{ item.domain }}"
+    limit_type: "{{ item.type }}"
+    limit_item: "{{ item.item }}"
+    value: "{{ item.value }}"
+    dest: "{{ rhel_day2_ops_limits_file }}"
+  loop: "{{ rhel_day2_ops_limits }}"
+  loop_control:
+    label: "{{ item.domain }} {{ item.type }} {{ item.item }}"

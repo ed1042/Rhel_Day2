@@ -1,0 +1,48 @@
+---
+# Role execution controls
+rhel_day2_ops_manage_packages: true
+rhel_day2_ops_manage_services: true
+rhel_day2_ops_manage_sysctl: true
+rhel_day2_ops_manage_limits: true
+rhel_day2_ops_manage_journald: true
+rhel_day2_ops_manage_logrotate: true
+rhel_day2_ops_manage_healthchecks: true
+rhel_day2_ops_apply_updates: false
+rhel_day2_ops_reboot_if_required: false
+
+# Package management
+rhel_day2_ops_packages_present: []
+rhel_day2_ops_packages_absent: []
+rhel_day2_ops_package_state: present
+rhel_day2_ops_update_security_only: false
+rhel_day2_ops_update_exclude: []
+
+# Service management
+rhel_day2_ops_services: []
+
+# Sysctl settings
+rhel_day2_ops_sysctl: {}
+rhel_day2_ops_sysctl_config_file: /etc/sysctl.d/99-rhel-day2-ops.conf
+
+# Limits configuration
+rhel_day2_ops_limits: []
+rhel_day2_ops_limits_file: /etc/security/limits.d/99-rhel-day2-ops.conf
+
+# Journald configuration
+rhel_day2_ops_journald:
+  SystemMaxUse: 1G
+  RuntimeMaxUse: 256M
+  MaxRetentionSec: 7day
+
+# Logrotate example
+rhel_day2_ops_logrotate_rules: []
+
+# Health checks
+rhel_day2_ops_healthcheck_services: []
+rhel_day2_ops_healthcheck_commands:
+  - command: "uptime"
+  - command: "df -h /"
+  - command: "free -m"
+
+# Reboot hint file location
+rhel_day2_ops_reboot_required_file: /var/run/reboot-required

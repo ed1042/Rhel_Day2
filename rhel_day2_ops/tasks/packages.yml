@@ -1,0 +1,37 @@
+---
+- name: Ensure required packages are present
+  ansible.builtin.package:
+    name: "{{ rhel_day2_ops_packages_present }}"
+    state: "{{ rhel_day2_ops_package_state }}"
+  when: rhel_day2_ops_packages_present | length > 0
+
+- name: Ensure deprecated packages are absent
+  ansible.builtin.package:
+    name: "{{ rhel_day2_ops_packages_absent }}"
+    state: absent
+  when: rhel_day2_ops_packages_absent | length > 0
+
+- name: Apply package updates
+  ansible.builtin.dnf:
+    name: "*"
+    state: latest
+    security: "{{ rhel_day2_ops_update_security_only }}"
+    exclude: "{{ rhel_day2_ops_update_exclude }}"
+    update_only: true
+  when: rhel_day2_ops_apply_updates
+  register: rhel_day2_ops_update_result
+
+- name: Check for reboot-required hint file
+  ansible.builtin.stat:
+    path: "{{ rhel_day2_ops_reboot_required_file }}"
+  register: rhel_day2_ops_reboot_hint
+  when: rhel_day2_ops_apply_updates
+
+- name: Reboot when requested and required
+  ansible.builtin.reboot:
+    msg: "Reboot initiated by rhel_day2_ops after package maintenance."
+    reboot_timeout: 1800
+  when:
+    - rhel_day2_ops_apply_updates
+    - rhel_day2_ops_reboot_if_required
+    - rhel_day2_ops_reboot_hint.stat.exists | default(false)

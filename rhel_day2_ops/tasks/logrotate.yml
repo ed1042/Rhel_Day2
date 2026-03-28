@@ -1,0 +1,12 @@
+---
+- name: Deploy managed logrotate rules
+  ansible.builtin.template:
+    src: logrotate-rule.j2
+    dest: "/etc/logrotate.d/{{ item.name }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ rhel_day2_ops_logrotate_rules }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when: rhel_day2_ops_logrotate_rules | length > 0

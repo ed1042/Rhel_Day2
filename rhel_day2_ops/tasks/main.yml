@@ -1,0 +1,34 @@
+---
+- name: Validate platform support
+  ansible.builtin.assert:
+    that:
+      - ansible_os_family in rhel_day2_ops_supported_os_families
+    fail_msg: "This role supports RedHat family systems only."
+
+- name: Include package tasks
+  ansible.builtin.include_tasks: packages.yml
+  when: rhel_day2_ops_manage_packages
+
+- name: Include service tasks
+  ansible.builtin.include_tasks: services.yml
+  when: rhel_day2_ops_manage_services
+
+- name: Include sysctl tasks
+  ansible.builtin.include_tasks: sysctl.yml
+  when: rhel_day2_ops_manage_sysctl
+
+- name: Include limits tasks
+  ansible.builtin.include_tasks: limits.yml
+  when: rhel_day2_ops_manage_limits
+
+- name: Include journald tasks
+  ansible.builtin.include_tasks: journald.yml
+  when: rhel_day2_ops_manage_journald
+
+- name: Include logrotate tasks
+  ansible.builtin.include_tasks: logrotate.yml
+  when: rhel_day2_ops_manage_logrotate
+
+- name: Include health check tasks
+  ansible.builtin.include_tasks: healthchecks.yml
+  when: rhel_day2_ops_manage_healthchecks

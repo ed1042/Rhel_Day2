@@ -1,0 +1,15 @@
+{{ item.path }} {
+    rotate {{ item.rotate | default(7) }}
+    {{ item.frequency | default('daily') }}
+    missingok
+    compress
+    notifempty
+{% if item.create is defined %}
+    create {{ item.create.mode | default('0640') }} {{ item.create.owner | default('root') }} {{ item.create.group | default('root') }}
+{% endif %}
+{% if item.postrotate is defined %}
+    postrotate
+        {{ item.postrotate }}
+    endscript
+{% endif %}
+}

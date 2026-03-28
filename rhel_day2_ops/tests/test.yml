@@ -1,0 +1,6 @@
+---
+- name: Converge rhel_day2_ops role
+  hosts: rhel
+  become: true
+  roles:
+    - role: rhel_day2_ops

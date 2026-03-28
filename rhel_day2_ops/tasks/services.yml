@@ -1,0 +1,9 @@
+---
+- name: Manage service state
+  ansible.builtin.service:
+    name: "{{ item.name }}"
+    enabled: "{{ item.enabled | default(omit) }}"
+    state: "{{ item.state | default(omit) }}"
+  loop: "{{ rhel_day2_ops_services }}"
+  loop_control:
+    label: "{{ item.name }}"

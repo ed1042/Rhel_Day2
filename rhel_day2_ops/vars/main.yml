@@ -1,0 +1,7 @@
+---
+rhel_day2_ops_supported_os_families:
+  - RedHat
+
+rhel_day2_ops_package_manager_map:
+  "8": dnf
+  "9": dnf

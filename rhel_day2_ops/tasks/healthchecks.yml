@@ -1,0 +1,20 @@
+---
+- name: Gather service facts for validation
+  ansible.builtin.service_facts:
+
+- name: Validate expected services are running
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.services[item + '.service'].state == 'running'
+    fail_msg: "Service {{ item }} is not running."
+    success_msg: "Service {{ item }} is running."
+  loop: "{{ rhel_day2_ops_healthcheck_services }}"
+  when: rhel_day2_ops_healthcheck_services | length > 0
+
+- name: Run health check commands
+  ansible.builtin.command: "{{ item.command }}"
+  changed_when: false
+  loop: "{{ rhel_day2_ops_healthcheck_commands }}"
+  loop_control:
+    label: "{{ item.command }}"
+  register: rhel_day2_ops_healthcheck_command_results

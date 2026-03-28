@@ -1,0 +1,21 @@
+---
+galaxy_info:
+  role_name: rhel_day2_ops
+  author: your_team
+  description: Template role for Day 2 operations on RHEL systems.
+  company: your_company
+  license: MIT
+  min_ansible_version: "2.14"
+  platforms:
+    - name: EL
+      versions:
+        - "8"
+        - "9"
+  galaxy_tags:
+    - rhel
+    - operations
+    - patching
+    - sysctl
+    - logging
+
+dependencies: []

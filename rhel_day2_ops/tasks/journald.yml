@@ -1,0 +1,9 @@
+---
+- name: Deploy journald configuration
+  ansible.builtin.template:
+    src: journald-day2.conf.j2
+    dest: /etc/systemd/journald.conf.d/99-rhel-day2-ops.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart journald
